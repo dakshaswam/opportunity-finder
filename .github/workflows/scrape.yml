@@ -1,0 +1,33 @@
+name: Scrape competitions
+
+on:
+  schedule:
+    - cron: '0 11 * * *'   # daily, 5–6am Austin time
+  workflow_dispatch: {}     # "Run workflow" button for a manual run
+
+concurrency:
+  group: scraper   # shared with discover.yml: the two never run at the same time
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scraper
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scraper/package-lock.json
+      - run: npm ci
+      - run: npm run scrape
+        env:
+          # Set one of these two as a repo secret.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

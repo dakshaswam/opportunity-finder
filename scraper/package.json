@@ -1,0 +1,29 @@
+{
+  "name": "ut-opps-scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "tsx src/run.ts",
+    "scrape:dry": "tsx src/run.ts --dry-run",
+    "discover": "tsx src/discover.ts",
+    "watch": "tsx src/watch.ts",
+    "import-local": "tsx src/import-local.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/validate.test.ts && tsx test/triage.test.ts && tsx test/opportunity.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@google/genai": "^3.12.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.10",
+    "robots-parser": "^3.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_readme": "Pages the scraper visits. Add official competition pages (not aggregator blogs) whenever you find one. Each run re-checks every page; unchanged pages cost nothing. Set \"track\": \"opportunities\" for internships, summer programs, startup programs and fellowships (default: competitions).",
+  "sources": [
+    {
+      "url": "https://www.cfainstitute.org/insights/events/research-challenge/students",
+      "note": "CFA Institute Research Challenge"
+    },
+    {
+      "url": "https://mason.wm.edu/boehly-center/events-news/bianca-caragliano-stock-pitch/",
+      "note": "William & Mary Boehly Center stock pitch"
+    },
+    {
+      "url": "https://www.tbc.uchicago.edu/pitch-competition",
+      "note": "UChicago Trading & Investment intercollegiate pitch"
+    },
+    {
+      "url": "https://gatton.uky.edu/uk-stock-pitch-competition",
+      "note": "University of Kentucky stock pitch"
+    },
+    {
+      "url": "https://miamioh.edu/fsb/departments/finance/stock-pitch/",
+      "note": "Miami University (OH) stock pitch"
+    },
+    {
+      "url": "https://biz.colostate.edu/events/2026/april/investment-challenge",
+      "note": "CSU Rocky Mountain Investment Challenge"
+    },
+    {
+      "url": "https://www.herbert.miami.edu/undergraduate/student-experience/annual-case-competition.html",
+      "note": "Miami Herbert annual case competition"
+    },
+    {
+      "url": "https://www.deloitte.com/us/en/careers/join-deloitte-consulting-undergraduate-case-competition.html",
+      "note": "Deloitte undergraduate case competition"
+    },
+    {
+      "url": "https://boehlycenter.mason.wm.edu/wp-content/uploads/2025/10/2026-BCSP-FAQ.pdf",
+      "note": "W&M Boehly Center stock pitch FAQ (PDF)"
+    },
+    {
+      "url": "https://paulcollege.unh.edu/peter-t-paul-financial-policy-center/competition",
+      "note": "UNH Paul College stock pitch"
+    },
+    {
+      "url": "https://www.ivey.uwo.ca/bengrahaminvesting/outreach/stock-picking-competition",
+      "note": "Ivey Ben Graham Centre stock picking"
+    },
+    {
+      "url": "https://www.ycombinator.com/apply",
+      "note": "Y Combinator: startup accelerator, open to founders worldwide",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://www.zfellows.com/",
+      "note": "Z Fellows: 1-week founder fellowship",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://dormroomfund.com/",
+      "note": "Dorm Room Fund: student-run VC for student founders",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://thielfellowship.org/",
+      "note": "Thiel Fellowship",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://www.hultprize.org/",
+      "note": "Hult Prize: global student social-enterprise competition",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://rbpc.rice.edu/",
+      "note": "Rice Business Plan Competition (Houston)",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://www.janestreet.com/join-jane-street/programs-and-events/",
+      "note": "Jane Street: insight programs and internships",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://sig.com/careers/interns-co-ops/",
+      "note": "Susquehanna: internships and co-ops",
+      "track": "opportunities"
+    },
+    {
+      "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+      "note": "Mitacs Globalink: summer research in Canada for international undergrads",
+      "track": "opportunities"
+    }
+  ],
+  "_blocked": {
+    "_readme": "These block automated requests (HTTP 403) or need a browser session. Check them by hand, or ask the host to submit their listing.",
+    "urls": [
+      "https://www.terry.uga.edu/current-students/student-orgs/smif/stock-pitch-competition",
+      "https://managementconsulted.com/undergraduate-case-competition-world-cup-2027/",
+      "https://apps.it.purdue.edu/Pitch/Competition/SetCompetitionSessionIdAndRoute/219/Index/Description",
+      "https://www.goldmansachs.com/careers/students/programs-and-internships",
+      "https://www.citadel.com/careers/students/"
+    ]
+  }
+}

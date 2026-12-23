@@ -1,0 +1,39 @@
+name: Discover competitions
+
+# One small discovery tick: search Google (SerpApi) a little, check a couple of new pages.
+# Daily caps in scraper/src/discover/tick.ts keep it inside the free tiers however often
+# this runs. Free and unlimited on a public repo.
+# Note: GitHub turns off schedules in public repos after 60 days with no commits.
+# Push any commit (or click "Enable workflow" in the Actions tab) to turn it back on.
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'   # every 10 min, off the busy top of the hour
+  workflow_dispatch: {}
+
+concurrency:
+  group: scraper   # shared with scrape.yml: the two never run at the same time
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: scraper
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scraper/package-lock.json
+      - run: npm ci
+      - run: npm run discover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
